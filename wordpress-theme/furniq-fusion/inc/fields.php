@@ -478,7 +478,7 @@ return array(
 			'section' => 'about_vision',
 			'label' => 'Vision image',
 			'type' => 'image',
-			'default' => 'img/vision.webp',
+			'default' => 'img/gallery-6.webp',
 			'priority' => 68,
 		),
 		'about_vision_title' => array(
@@ -562,7 +562,7 @@ return array(
 			'section' => 'about_gallery',
 			'label' => 'Gallery 5',
 			'type' => 'image',
-			'default' => 'img/gallery-1.webp',
+			'default' => 'img/gallery-8.webp',
 			'priority' => 80,
 		),
 		'about_gallery_6' => array(
