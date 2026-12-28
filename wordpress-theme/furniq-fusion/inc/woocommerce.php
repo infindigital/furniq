@@ -1,7 +1,7 @@
 <?php
 /**
  * WooCommerce: product grids, shop loop and single product details in the
- * original markup.
+ * markup of the design.
  *
  * @package Furniq_Fusion
  */
@@ -71,7 +71,7 @@ function furniq_home_products() {
 	}
 	wc_set_loop_prop( 'columns', 4 );
 	wc_set_loop_prop( 'name', 'furniq_home' );
-	echo '<ul class="products elementor-grid columns-4">' . "\n";
+	echo '<ul class="products home-grid">';
 	while ( $q->have_posts() ) {
 		$q->the_post();
 		wc_get_template_part( 'content', 'product' );
@@ -82,18 +82,18 @@ function furniq_home_products() {
 }
 
 /**
- * Shop / category / tag product loop (same markup as the original archive widget).
+ * Shop / category / tag product loop .
  */
 function furniq_archive_products() {
 	if ( ! function_exists( 'woocommerce_product_loop' ) ) {
 		return;
 	}
-	echo '<div class="woocommerce columns-4 ">';
+	echo '<div class="woocommerce">';
 	woocommerce_output_all_notices();
 	if ( woocommerce_product_loop() ) {
 		woocommerce_result_count();
 		woocommerce_catalog_ordering();
-		echo '<ul class="products elementor-grid columns-4">' . "\n";
+		echo '<ul class="products">';
 		if ( wc_get_loop_prop( 'total' ) ) {
 			while ( have_posts() ) {
 				the_post();
@@ -127,12 +127,74 @@ function furniq_archive_title() {
 }
 
 /**
- * Classes of the single product wrapper (post classes of the product).
+ * Data the saved / enquiry lists keep about a product.
  *
- * @return string
+ * @param WC_Product $product Product.
+ * @return string JSON for an HTML attribute.
  */
-function furniq_product_wrapper_class() {
-	return 'elementor elementor-502 elementor-location-single ' . implode( ' ', wc_get_product_class( '', get_the_ID() ) ) . ' product';
+function furniq_product_data( $product ) {
+	$img = $product->get_image_id() ? wp_get_attachment_image_url( $product->get_image_id(), 'thumbnail' ) : '';
+	return esc_attr(
+		wp_json_encode(
+			array(
+				'id'   => (string) $product->get_id(),
+				'name' => html_entity_decode( $product->get_name(), ENT_QUOTES ),
+				'url'  => $product->get_permalink(),
+				'img'  => $img ? $img : '',
+			)
+		)
+	);
+}
+
+/**
+ * Category a product is listed under: one of the menu categories when possible.
+ *
+ * @param int $product_id Product id.
+ * @return array( url, label )
+ */
+function furniq_product_category( $product_id ) {
+	$terms = get_the_terms( $product_id, 'product_cat' );
+	$terms = $terms && ! is_wp_error( $terms ) ? $terms : array();
+	$by    = array();
+	foreach ( $terms as $t ) {
+		$by[ $t->slug ] = $t;
+	}
+	$menu = furniq_data( 'categories' );
+	if ( isset( $by['chair'] ) && false !== stripos( get_the_title( $product_id ), 'chair' ) ) {
+		$menu = array( 'chair' => $menu['chair'] ) + $menu;
+	}
+	foreach ( $menu as $slug => $label ) {
+		if ( isset( $by[ $slug ] ) ) {
+			return array( get_term_link( $by[ $slug ] ), $label );
+		}
+	}
+	foreach ( $terms as $t ) {
+		if ( 'uncategorized' !== $t->slug ) {
+			return array( get_term_link( $t ), $t->name );
+		}
+	}
+	return array( '', '' );
+}
+
+/**
+ * Category filter links above the shop grid.
+ */
+function furniq_category_chips() {
+	$links = furniq_category_links();
+	if ( $links ) {
+		// phpcs:ignore WordPress.Security.EscapeOutput -- escaped in furniq_category_links().
+		echo '<ul class="chips"><li><a href="' . esc_url( furniq_shop_url() ) . '"' . ( is_shop() && ! is_search() ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All', 'furniq-fusion' ) . '</a></li>' . $links . '</ul>';
+	}
+}
+
+/**
+ * Category link next to "Shop" on product pages.
+ */
+function furniq_product_crumb() {
+	list( $url, $label ) = furniq_product_category( get_the_ID() );
+	if ( $url && ! is_wp_error( $url ) ) {
+		echo '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+	}
 }
 
 /**
@@ -141,58 +203,89 @@ function furniq_product_wrapper_class() {
 function furniq_product_short_description() {
 	global $post;
 	$short = apply_filters( 'woocommerce_short_description', $post->post_excerpt );
-	if ( ! $short ) {
-		$short = apply_filters( 'the_content', $post->post_content );
-	}
-	echo '<div class="woocommerce-product-details__short-description">' . $short . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- filtered post content.
+	echo $short ? $short : apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- filtered post content.
 }
 
 /**
- * Categories and tags in the original "detail-label / detail-content" layout.
+ * Full description, when it says something the short one does not.
+ */
+function furniq_product_description() {
+	global $post;
+	$same = trim( wp_strip_all_tags( $post->post_excerpt ) ) === trim( wp_strip_all_tags( $post->post_content ) );
+	if ( ! $post->post_excerpt || ! trim( $post->post_content ) || $same ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.EscapeOutput -- filtered post content.
+	echo '<section class="wrap band descr"><h2>' . esc_html__( 'About this piece', 'furniq-fusion' ) . '</h2><div class="rich">' . apply_filters( 'the_content', $post->post_content ) . '</div></section>';
+}
+
+/**
+ * Quantity and "Add to cart", only for products with a price.
+ */
+function furniq_product_cart() {
+	global $product;
+	if ( $product && ( $product->is_purchasable() || $product->is_type( array( 'variable', 'grouped', 'external' ) ) ) ) {
+		woocommerce_template_single_add_to_cart();
+	}
+}
+
+/**
+ * Save button on product pages.
+ */
+function furniq_product_save() {
+	global $product;
+	// phpcs:ignore WordPress.Security.EscapeOutput -- escaped in furniq_product_data(), theme icon.
+	echo '<span data-product="' . furniq_product_data( $product ) . '"><button class="btn line save-btn" type="button" data-toggle="saved" aria-pressed="false">' . furniq_icon( 'heart' ) . esc_html__( 'Save', 'furniq-fusion' ) . '</button></span>';
+}
+
+/**
+ * SKU, categories and tags.
  */
 function furniq_product_meta() {
 	global $product;
 	if ( ! $product ) {
 		return;
 	}
-	echo '<div class="product_meta">';
 	do_action( 'woocommerce_product_meta_start' );
+	echo '<dl class="meta">';
 	if ( wc_product_sku_enabled() && $product->get_sku() ) {
-		echo '<span class="sku_wrapper detail-container"><span class="detail-label">' . esc_html__( 'SKU', 'furniq-fusion' ) . '</span> <span class="sku">' . esc_html( $product->get_sku() ) . '</span></span>';
+		echo '<dt>' . esc_html__( 'SKU', 'furniq-fusion' ) . '</dt><dd>' . esc_html( $product->get_sku() ) . '</dd>';
 	}
-	$cats = get_the_term_list( $product->get_id(), 'product_cat', '', ', ' );
-	if ( $cats && ! is_wp_error( $cats ) ) {
-		echo '<span class="posted_in detail-container"><span class="detail-label">' . esc_html( _n( 'Category', 'Categories', count( $product->get_category_ids() ), 'furniq-fusion' ) ) . '</span> <span class="detail-content">' . wp_kses_post( $cats ) . '</span></span>';
+	foreach ( array( 'product_cat' => __( 'Categories', 'furniq-fusion' ), 'product_tag' => __( 'Tags', 'furniq-fusion' ) ) as $tax => $label ) {
+		$terms = get_the_term_list( $product->get_id(), $tax, '', ', ' );
+		if ( $terms && ! is_wp_error( $terms ) ) {
+			echo '<dt>' . esc_html( $label ) . '</dt><dd>' . wp_kses_post( $terms ) . '</dd>';
+		}
 	}
-	$tags = get_the_term_list( $product->get_id(), 'product_tag', '', ', ' );
-	if ( $tags && ! is_wp_error( $tags ) ) {
-		echo '<span class="tagged_as detail-container"><span class="detail-label">' . esc_html( _n( 'Tag', 'Tags', count( $product->get_tag_ids() ), 'furniq-fusion' ) ) . '</span> <span class="detail-content">' . wp_kses_post( $tags ) . '</span></span>';
-	}
+	echo '</dl>';
 	do_action( 'woocommerce_product_meta_end' );
-	echo '</div>';
 }
 
 /**
- * Put the product name into the enquiry popup's "Product Name" field.
+ * Four products of the same category.
  */
-add_action(
-	'wp_footer',
-	function () {
-		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
-			return;
-		}
-		?>
-		<script>
-		document.addEventListener('click', function (e) {
-			var a = e.target.closest ? e.target.closest('a[href*="elementor-action"]') : null;
-			if (!a) { return; }
-			setTimeout(function () {
-				var f = document.querySelector('[name="form_fields[field_a0eac2e]"]');
-				if (f && !f.value) { f.value = <?php echo wp_json_encode( html_entity_decode( get_the_title(), ENT_QUOTES ) ); ?>; }
-			}, 400);
-		});
-		</script>
-		<?php
-	},
-	30
-);
+function furniq_related_products() {
+	global $product;
+	$ids = wc_get_related_products( $product->get_id(), 4 );
+	if ( ! $ids ) {
+		return;
+	}
+	echo '<section class="wrap band"><div class="head"><h2>' . esc_html__( 'You may also like', 'furniq-fusion' ) . '</h2><i aria-hidden="true"></i></div><ul class="products">';
+	foreach ( $ids as $id ) {
+		$GLOBALS['post'] = get_post( $id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		setup_postdata( $GLOBALS['post'] );
+		wc_get_template_part( 'content', 'product' );
+	}
+	echo '</ul></section>';
+	wp_reset_postdata();
+}
+
+/**
+ * Link to the cart inside the enquiry list, when something is in it.
+ */
+function furniq_cart_link() {
+	if ( function_exists( 'WC' ) && WC()->cart && WC()->cart->get_cart_contents_count() ) {
+		/* translators: %d: number of items */
+		echo '<a class="btn line wide" href="' . esc_url( wc_get_cart_url() ) . '">' . esc_html( sprintf( __( 'View cart (%d)', 'furniq-fusion' ), WC()->cart->get_cart_contents_count() ) ) . '</a>';
+	}
+}

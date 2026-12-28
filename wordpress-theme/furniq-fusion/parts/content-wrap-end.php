@@ -7,8 +7,5 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-				</div>
-			</div>
-		</div>
-	</section>
-</div>
+</section>
+</main>

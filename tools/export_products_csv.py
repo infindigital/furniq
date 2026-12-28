@@ -44,10 +44,9 @@ def main():
             cid = c.get('parent') or 0
         return ' > '.join(names)
 
-    home = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    ul = home[home.index('<ul class="products elementor-grid'):]
-    ul = ul[:ul.index('</ul>')]
-    featured = set(int(x) for x in re.findall(r'<li class="product type-product post-(\d+)', ul))
+    # keep the featured choice of the current file
+    with open(OUT, newline='', encoding='utf-8') as f:
+        featured = set(r['Name'] for r in csv.DictReader(f) if r['Is featured?'] == '1')
 
     products = get('products?orderby=menu_order&order=asc')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -70,7 +69,7 @@ def main():
             cat_ids = [c['id'] for c in p.get('categories', [])]
             w.writerow([
                 'simple', p.get('sku', ''), html.unescape(p['name']), 1,
-                1 if p['id'] in featured else 0, 'visible', p.get('short_description', ''), p.get('description', ''),
+                1 if html.unescape(p['name']) in featured else 0, 'visible', p.get('short_description', ''), p.get('description', ''),
                 'taxable', 1 if p.get('is_in_stock', True) else 0, price,
                 ', '.join(cat_path(c) for c in cat_ids if c in cats),
                 ', '.join(html.unescape(t['name']).replace(',', '\\,') for t in p.get('tags', [])),

@@ -17,10 +17,4 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'furniq-fusion' ); ?></a>
-
-<?php
-// Transparent header over the hero on content pages, solid header on shop & product pages.
-furniq_part( in_array( furniq_context(), array( 'archive', 'product' ), true ) ? 'header-solid' : 'header-overlay' );
-?>
-<div id="content" class="furniq-content">
+<?php furniq_part( 'header' ); ?>

@@ -27,8 +27,8 @@ add_action(
 		add_theme_support(
 			'woocommerce',
 			array(
-				'thumbnail_image_width' => 300,
-				'single_image_width'    => 600,
+				'thumbnail_image_width' => 600,
+				'single_image_width'    => 1000,
 				'product_grid'          => array(
 					'default_columns' => 4,
 					'default_rows'    => 4,
@@ -43,37 +43,6 @@ add_action(
 				'primary' => __( 'Main menu (header)', 'furniq-fusion' ),
 			)
 		);
-	}
-);
-
-/**
- * Body classes the original Elementor CSS relies on.
- */
-add_filter(
-	'body_class',
-	function ( $classes ) {
-		$ctx   = furniq_context();
-		$extra = array( 'wp-custom-logo', 'theme-hello-elementor', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-11' );
-		$page_ids = array(
-			'home'    => 151,
-			'about'   => 157,
-			'blog'    => 164,
-			'faq'     => 169,
-			'contact' => 174,
-			'generic' => 164,
-		);
-		if ( isset( $page_ids[ $ctx ] ) ) {
-			$extra[] = 'elementor-page';
-			$extra[] = 'elementor-page-' . $page_ids[ $ctx ];
-			$extra[] = 'page-template-elementor_header_footer';
-		}
-		if ( 'archive' === $ctx ) {
-			$extra[] = 'elementor-page-527';
-		}
-		if ( 'product' === $ctx ) {
-			$extra[] = 'elementor-page-502';
-		}
-		return array_values( array_unique( array_merge( $classes, $extra ) ) );
 	}
 );
 

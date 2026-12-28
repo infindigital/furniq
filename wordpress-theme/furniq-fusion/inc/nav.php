@@ -1,6 +1,6 @@
 <?php
 /**
- * Header menu in the ElementsKit markup of the original site.
+ * Header menu.
  *
  * @package Furniq_Fusion
  */
@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Walker producing the ElementsKit nav-menu markup.
+ * Sub menus use the class of the design.
  */
 class Furniq_Nav_Walker extends Walker_Nav_Menu {
 
@@ -20,18 +20,7 @@ class Furniq_Nav_Walker extends Walker_Nav_Menu {
 	 * @param stdClass $args   Args.
 	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
-		$output .= '<ul class="elementskit-dropdown elementskit-submenu-panel">';
-	}
-
-	/**
-	 * Submenu end.
-	 *
-	 * @param string   $output Output.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
-	public function end_lvl( &$output, $depth = 0, $args = null ) {
-		$output .= '</ul>';
+		$output .= '<ul class="sub">';
 	}
 
 	/**
@@ -44,66 +33,51 @@ class Furniq_Nav_Walker extends Walker_Nav_Menu {
 	 * @param int      $id     Id.
 	 */
 	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
-		$classes   = empty( $item->classes ) ? array() : (array) $item->classes;
-		$classes[] = 'menu-item-' . $item->ID;
-		$has_kids  = in_array( 'menu-item-has-children', $classes, true );
-		$active    = in_array( 'current-menu-item', $classes, true ) || in_array( 'current_page_item', $classes, true );
-		if ( 0 === $depth ) {
-			$classes[] = 'nav-item';
-		}
-		if ( $has_kids ) {
-			$classes[] = 'elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width';
-		}
-		$classes[] = 'elementskit-mobile-builder-content';
-		if ( $active ) {
+		$classes  = (array) $item->classes;
+		$has_kids = in_array( 'menu-item-has-children', $classes, true );
+		$is_shop  = 0 === $depth && function_exists( 'wc_get_page_id' ) && (int) $item->object_id === (int) wc_get_page_id( 'shop' );
+		$current  = in_array( 'current-menu-item', $classes, true );
+		if ( $current || ( is_singular( 'post' ) && in_array( 'current_page_parent', $classes, true ) ) || ( $is_shop && in_array( furniq_context(), array( 'archive', 'product' ), true ) ) ) {
 			$classes[] = 'active';
 		}
-		$class_str = implode( ' ', array_filter( array_map( 'trim', $classes ) ) );
-
-		$link_class = 0 === $depth ? 'ekit-menu-nav-link' : 'dropdown-item';
-		if ( $has_kids ) {
-			$link_class .= ' ekit-menu-dropdown-toggle';
-		}
-		if ( $active ) {
-			$link_class .= ' active';
-		}
-
-		$atts = '';
+		$atts = $current ? ' aria-current="page"' : '';
 		if ( ! empty( $item->target ) ) {
-			$atts .= ' target="' . esc_attr( $item->target ) . '"';
+			$atts .= ' target="' . esc_attr( $item->target ) . '" rel="noopener"';
 		}
-		if ( ! empty( $item->xfn ) ) {
-			$atts .= ' rel="' . esc_attr( $item->xfn ) . '"';
-		}
-		$title = apply_filters( 'the_title', $item->title, $item->ID );
-
-		$output .= '<li id="menu-item-' . (int) $item->ID . '" class="' . esc_attr( $class_str ) . '" data-vertical-menu=750px>';
-		$output .= '<a href="' . esc_url( $item->url ) . '" class="' . esc_attr( $link_class ) . '"' . $atts . '>' . esc_html( $title );
-		if ( $has_kids ) {
-			$output .= '<i aria-hidden="true" class="icon icon-down-arrow1 elementskit-submenu-indicator"></i>';
-		}
-		$output .= '</a>';
-	}
-
-	/**
-	 * Item end.
-	 *
-	 * @param string   $output Output.
-	 * @param WP_Post  $item   Item.
-	 * @param int      $depth  Depth.
-	 * @param stdClass $args   Args.
-	 */
-	public function end_el( &$output, $item, $depth = 0, $args = null ) {
-		$output .= "</li>\n";
+		// The Shop item lists the product categories unless it has its own sub items.
+		$cats    = $is_shop && ! $has_kids ? furniq_category_links() : '';
+		$output .= '<li class="' . esc_attr( implode( ' ', array_filter( $classes ) ) ) . '"><a href="' . esc_url( $item->url ) . '"' . $atts . '>'
+			. esc_html( apply_filters( 'the_title', $item->title, $item->ID ) )
+			. ( 0 === $depth && ( $has_kids || $cats ) ? furniq_icon( 'down' ) : '' ) . '</a>'
+			. ( $cats ? '<ul class="sub">' . $cats . '</ul>' : '' );
 	}
 }
 
 /**
+ * Category links that exist in the shop, as list items.
+ *
+ * @return string
+ */
+function furniq_category_links() {
+	$out = '';
+	if ( ! taxonomy_exists( 'product_cat' ) ) {
+		return $out;
+	}
+	$current = is_tax( 'product_cat' ) ? get_queried_object()->slug : '';
+	foreach ( furniq_data( 'categories' ) as $slug => $label ) {
+		$link = get_term_link( $slug, 'product_cat' );
+		if ( ! is_wp_error( $link ) ) {
+			$out .= '<li><a href="' . esc_url( $link ) . '"' . ( $slug === $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
+		}
+	}
+	return $out;
+}
+
+/**
  * Print the header menu (Appearance → Menus → "Main menu (header)").
- * Without a menu, the original six links are shown.
+ * Without a menu, the default six links are shown.
  */
 function furniq_primary_menu() {
-	$wrap = '<ul id="menu-main" class="elementskit-navbar-nav elementskit-menu-po-right submenu-click-on-icon">%3$s</ul>';
 	$locations = get_nav_menu_locations();
 	$menu_id   = isset( $locations['primary'] ) ? (int) $locations['primary'] : 0;
 	if ( $menu_id && wp_get_nav_menu_object( $menu_id ) && wp_get_nav_menu_items( $menu_id ) ) {
@@ -111,7 +85,7 @@ function furniq_primary_menu() {
 			array(
 				'theme_location' => 'primary',
 				'container'      => false,
-				'items_wrap'     => $wrap,
+				'items_wrap'     => '<ul>%3$s</ul>',
 				'walker'         => new Furniq_Nav_Walker(),
 				'depth'          => 3,
 				'fallback_cb'    => false,
@@ -119,19 +93,19 @@ function furniq_primary_menu() {
 		);
 		return;
 	}
+	$ctx   = furniq_context();
 	$links = array(
-		array( __( 'Home', 'furniq-fusion' ), home_url( '/' ), is_front_page() ),
-		array( __( 'About', 'furniq-fusion' ), furniq_page_url( 'about' ), is_page( 'about' ) ),
-		array( __( 'Shop', 'furniq-fusion' ), furniq_shop_url(), function_exists( 'is_shop' ) && is_shop() ),
-		array( __( 'Blog', 'furniq-fusion' ), furniq_page_url( 'blog' ), is_home() ),
-		array( __( 'FAQ', 'furniq-fusion' ), furniq_page_url( 'faq' ), is_page( 'faq' ) ),
-		array( __( 'Contact', 'furniq-fusion' ), furniq_page_url( 'contact' ), is_page( 'contact' ) ),
+		array( __( 'Home', 'furniq-fusion' ), home_url( '/' ), 'home' === $ctx, '' ),
+		array( __( 'Shop', 'furniq-fusion' ), furniq_shop_url(), in_array( $ctx, array( 'archive', 'product' ), true ), furniq_category_links() ),
+		array( __( 'About', 'furniq-fusion' ), furniq_page_url( 'about' ), 'about' === $ctx, '' ),
+		array( __( 'Blog', 'furniq-fusion' ), furniq_page_url( 'blog' ), 'blog' === $ctx, '' ),
+		array( __( 'FAQ', 'furniq-fusion' ), furniq_page_url( 'faq' ), 'faq' === $ctx, '' ),
+		array( __( 'Contact', 'furniq-fusion' ), furniq_page_url( 'contact' ), 'contact' === $ctx, '' ),
 	);
-	echo '<ul id="menu-main" class="elementskit-navbar-nav elementskit-menu-po-right submenu-click-on-icon">';
-	foreach ( $links as $i => $l ) {
-		$active = $l[2] ? ' current-menu-item active' : '';
-		echo '<li class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content' . esc_attr( $active ) . '" data-vertical-menu=750px>';
-		echo '<a href="' . esc_url( $l[1] ) . '" class="ekit-menu-nav-link' . ( $l[2] ? ' active' : '' ) . '">' . esc_html( $l[0] ) . '</a></li>' . "\n";
+	echo '<ul>';
+	foreach ( $links as $l ) {
+		// phpcs:ignore WordPress.Security.EscapeOutput -- icon and list are built and escaped above.
+		echo '<li' . ( $l[2] ? ' class="active"' : '' ) . '><a href="' . esc_url( $l[1] ) . '">' . esc_html( $l[0] ) . ( $l[3] ? furniq_icon( 'down' ) : '' ) . '</a>' . ( $l[3] ? '<ul class="sub">' . $l[3] . '</ul>' : '' ) . '</li>';
 	}
 	echo '</ul>';
 }

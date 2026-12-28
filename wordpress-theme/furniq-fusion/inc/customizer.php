@@ -92,7 +92,7 @@ add_action(
 			array(
 				'label'       => __( 'Products shown', 'furniq-fusion' ),
 				'description' => __( 'Mark products as featured with the ★ in Products → All Products. When none are featured the newest are shown.', 'furniq-fusion' ),
-				'section'     => 'furniq_sec_home_s4',
+				'section'     => 'furniq_sec_home_products',
 				'type'        => 'select',
 				'choices'     => array(
 					'featured' => __( 'Featured products', 'furniq-fusion' ),
@@ -113,9 +113,22 @@ add_action(
 			'furniq_home_products_count',
 			array(
 				'label'    => __( 'Number of products', 'furniq-fusion' ),
-				'section'  => 'furniq_sec_home_s4',
+				'section'  => 'furniq_sec_home_products',
 				'type'     => 'number',
 				'priority' => 2,
+			)
+		);
+
+		$wp_customize->add_setting( 'furniq_logo_light', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_control(
+			new WP_Customize_Image_Control(
+				$wp_customize,
+				'furniq_logo_light',
+				array(
+					'label'       => __( 'Logo for dark background (header and footer)', 'furniq-fusion' ),
+					'description' => __( 'Use light lettering on a transparent background. Empty = the light Furniq Fusion logo.', 'furniq-fusion' ),
+					'section'     => 'title_tagline',
+				)
 			)
 		);
 
@@ -130,7 +143,7 @@ add_action(
 			'furniq_blog_posts_per_page',
 			array(
 				'label'    => __( 'Blog posts per page', 'furniq-fusion' ),
-				'section'  => 'furniq_sec_blog_s2',
+				'section'  => 'furniq_sec_blog_top',
 				'type'     => 'number',
 				'priority' => 1,
 			)
@@ -146,7 +159,7 @@ add_action(
  */
 function furniq_sanitize_link( $value ) {
 	$value = trim( (string) $value );
-	if ( '' === $value || '#' === $value ) {
+	if ( '' === $value || 0 === strpos( $value, '#' ) ) {
 		return $value;
 	}
 	return esc_url_raw( $value, array( 'http', 'https', 'mailto', 'tel' ) );

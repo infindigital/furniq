@@ -1,172 +1,38 @@
-<div data-elementor-type="wp-page" data-elementor-id="157" class="elementor elementor-157" data-elementor-settings="{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}" data-elementor-post-type="page">
-						<section class="elementor-section elementor-top-section elementor-element elementor-element-15a86a8a elementor-section-height-min-height elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="15a86a8a" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;_ha_eqh_enable&quot;:false}">
-							<div class="elementor-background-overlay"></div>
-							<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-496f9dcd" data-id="496f9dcd" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-54680a51 elementor-invisible elementor-widget elementor-widget-heading" data-id="54680a51" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;}" data-widget_type="heading.default">
-					<h1 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_54680a51' ); ?></h1>				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-15db1dbd elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="15db1dbd" data-element_type="section" data-e-type="section" data-settings="{&quot;_ha_eqh_enable&quot;:false}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-4a4363e0" data-id="4a4363e0" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-50c71ba6 elementor-invisible elementor-widget elementor-widget-heading" data-id="50c71ba6" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;}" data-widget_type="heading.default">
-					<h6 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_50c71ba6' ); ?></h6>				</div>
-				<div class="elementor-element elementor-element-3f777d0b elementor-invisible elementor-widget elementor-widget-heading" data-id="3f777d0b" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;}" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_3f777d0b' ); ?></h2>				</div>
-				<div class="elementor-element elementor-element-528c4d1 elementor-invisible elementor-widget elementor-widget-text-editor" data-id="528c4d1" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;}" data-widget_type="text-editor.default">
-									<?php furniq_e( 'about_528c4d1' ); ?>								</div>
-				<section class="elementor-section elementor-inner-section elementor-element elementor-element-6180643f elementor-section-boxed elementor-section-height-default elementor-section-height-default elementor-invisible" data-id="6180643f" data-element_type="section" data-e-type="section" data-settings="{&quot;animation&quot;:&quot;fadeInLeft&quot;,&quot;_ha_eqh_enable&quot;:false}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-71c31952" data-id="71c31952" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-7a4e89ab elementor-widget elementor-widget-counter" data-id="7a4e89ab" data-element_type="widget" data-e-type="widget" data-widget_type="counter.default">
-							<div class="elementor-counter">
-			<div class="elementor-counter-title"><?php furniq_e( 'about_7a4e89ab_title' ); ?></div>			<div class="elementor-counter-number-wrapper">
-				<span class="elementor-counter-number-prefix"><?php furniq_e( 'about_7a4e89ab_prefix' ); ?></span>
-				<span class="elementor-counter-number" data-duration="2000" data-to-value="<?php furniq_e( 'about_7a4e89ab_number' ); ?>" data-from-value="0" data-delimiter=",">0</span>
-				<span class="elementor-counter-number-suffix"><?php furniq_e( 'about_7a4e89ab_suffix' ); ?></span>
-			</div>
-		</div>
-						</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-265cac80" data-id="265cac80" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-1c7338c elementor-widget elementor-widget-counter" data-id="1c7338c" data-element_type="widget" data-e-type="widget" data-widget_type="counter.default">
-							<div class="elementor-counter">
-			<div class="elementor-counter-title"><?php furniq_e( 'about_1c7338c_title' ); ?></div>			<div class="elementor-counter-number-wrapper">
-				<span class="elementor-counter-number-prefix"><?php furniq_e( 'about_1c7338c_prefix' ); ?></span>
-				<span class="elementor-counter-number" data-duration="2000" data-to-value="<?php furniq_e( 'about_1c7338c_number' ); ?>" data-from-value="0" data-delimiter=",">0</span>
-				<span class="elementor-counter-number-suffix"><?php furniq_e( 'about_1c7338c_suffix' ); ?></span>
-			</div>
-		</div>
-						</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<div class="elementor-element elementor-element-76b067c6 elementor-align-left elementor-mobile-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="76b067c6" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default">
-										<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-shrink" href="<?php furniq_e( 'about_76b067c6_link' ); ?>">
-						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text"><?php furniq_e( 'about_76b067c6_text' ); ?></span>
-					</span>
-					</a>
-								</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-31c26acd" data-id="31c26acd" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-21f841c8 elementor-invisible elementor-widget elementor-widget-image" data-id="21f841c8" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="image.default">
-															<img fetchpriority="high" decoding="async" width="800" height="1000" src="<?php furniq_e( 'about_21f841c8_image' ); ?>" class="attachment-large size-large wp-image-464" alt="" />															</div>
-				<section class="elementor-section elementor-inner-section elementor-element elementor-element-620e51bc elementor-hidden-tablet elementor-hidden-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default elementor-invisible" data-id="620e51bc" data-element_type="section" data-e-type="section" data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;_ha_eqh_enable&quot;:false}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-7382470b" data-id="7382470b" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-48f89c44 elementor-widget elementor-widget-image" data-id="48f89c44" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
-															<img decoding="async" width="47" height="47" src="<?php furniq_e( 'about_48f89c44_image' ); ?>" class="elementor-animation-shrink attachment-large size-large wp-image-89" alt="" />															</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-1e3162c3" data-id="1e3162c3" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-5e99ddc2 elementor-widget elementor-widget-heading" data-id="5e99ddc2" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_5e99ddc2' ); ?></h2>				</div>
-				<div class="elementor-element elementor-element-35e14480 elementor-widget elementor-widget-heading" data-id="35e14480" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_35e14480' ); ?></h2>				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-5b76d928" data-id="5b76d928" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap">
-							</div>
-		</div>
-					</div>
-		</section>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-4ce0e9a0 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="4ce0e9a0" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;_ha_eqh_enable&quot;:false}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-5795cb73" data-id="5795cb73" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-5ba9f8c8 elementor-invisible elementor-widget elementor-widget-image" data-id="5ba9f8c8" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;}" data-widget_type="image.default">
-															<img loading="lazy" decoding="async" width="1080" height="1080" src="<?php furniq_e( 'about_5ba9f8c8_image' ); ?>" class="attachment-full size-full wp-image-459" alt="" />															</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-29c20e32" data-id="29c20e32" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-56937280 elementor-invisible elementor-widget elementor-widget-heading" data-id="56937280" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;}" data-widget_type="heading.default">
-					<h6 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_56937280' ); ?></h6>				</div>
-				<div class="elementor-element elementor-element-8c071dd elementor-invisible elementor-widget elementor-widget-heading" data-id="8c071dd" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_8c071dd' ); ?></h2>				</div>
-				<div class="elementor-element elementor-element-2bfe6099 elementor-invisible elementor-widget elementor-widget-heading" data-id="2bfe6099" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_2bfe6099' ); ?></h2>				</div>
-				<div class="elementor-element elementor-element-6ffb2618 elementor-invisible elementor-widget elementor-widget-text-editor" data-id="6ffb2618" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="text-editor.default">
-									<?php furniq_e( 'about_6ffb2618' ); ?>								</div>
-				<div class="elementor-element elementor-element-48c77175 elementor-invisible elementor-widget elementor-widget-heading" data-id="48c77175" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_48c77175' ); ?></h2>				</div>
-				<div class="elementor-element elementor-element-4d4c02f8 elementor-invisible elementor-widget elementor-widget-text-editor" data-id="4d4c02f8" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="text-editor.default">
-									<?php furniq_e( 'about_4d4c02f8' ); ?>								</div>
-				<div class="elementor-element elementor-element-9e84d85 elementor-align-left elementor-mobile-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="9e84d85" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default">
-										<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-shrink" href="<?php echo esc_url( home_url( '/' ) ); ?>#">
-						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text"><?php furniq_e( 'about_9e84d85_text' ); ?></span>
-					</span>
-					</a>
-								</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-015b98b elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="015b98b" data-element_type="section" data-e-type="section" data-settings="{&quot;_ha_eqh_enable&quot;:false}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-dfdc4c0" data-id="dfdc4c0" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-a56da9f elementor-invisible elementor-widget elementor-widget-heading" data-id="a56da9f" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;}" data-widget_type="heading.default">
-					<h6 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_a56da9f' ); ?></h6>				</div>
-				<div class="elementor-element elementor-element-8670618 elementor-invisible elementor-widget elementor-widget-heading" data-id="8670618" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInRight&quot;}" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default"><?php furniq_e( 'about_8670618' ); ?></h2>				</div>
-				<div class="elementor-element elementor-element-ea1d361 elementor-invisible elementor-widget elementor-widget-ha-justified-gallery happy-addon ha-justified-gallery" data-id="ea1d361" data-element_type="widget" data-e-type="widget" data-settings="{&quot;row_height&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:200,&quot;sizes&quot;:[]},&quot;max_row_height&quot;:&quot;yes&quot;,&quot;margins&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:5,&quot;sizes&quot;:[]},&quot;_animation&quot;:&quot;fadeInRight&quot;,&quot;last_row&quot;:&quot;justify&quot;,&quot;enable_popup&quot;:&quot;yes&quot;}" data-widget_type="ha-justified-gallery.default">
-					
-		<div class="ha-justified-grid__wrap hajs-justified-grid">
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img1' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img1' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img2' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img2' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img3' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img3' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img4' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img4' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img5' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img5' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img6' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img6' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img7' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img7' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img8' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img8' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img9' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img9' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img10' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img10' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>#" data-mfp-src="<?php furniq_e( 'about_ea1d361_img11' ); ?>" class="ha-justified-grid__item ha-js-lightbox __fltr-1" title="">
-					<img loading="lazy" decoding="async" width="1080" height="1350" src="<?php furniq_e( 'about_ea1d361_img11' ); ?>" class="elementor-animation-grow" alt="" />				</a>
-					</div>
+<main id="content">
+<section class="wrap page-top split">
+  <div>
+    <h1><?php furniq_e( 'about_title' ); ?></h1>
+    <p class="lead"><?php furniq_e( 'about_text' ); ?></p>
+    <p><?php furniq_e( 'about_text2' ); ?></p>
+    <dl class="stats"><div><dt><?php furniq_e( 'about_stat1_label' ); ?></dt><dd><?php furniq_e( 'about_stat1' ); ?></dd></div><div><dt><?php furniq_e( 'about_stat2_label' ); ?></dt><dd><?php furniq_e( 'about_stat2' ); ?></dd></div></dl>
+    <a class="btn gold" href="<?php furniq_e( 'about_btn_link' ); ?>"><?php furniq_e( 'about_btn' ); ?> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="shot tall"><img src="<?php furniq_e( 'about_image' ); ?>" width="900" height="1023" alt="Carved gold and grey tufted cot in a room facing trees"></div>
+</section>
 
-						</div>
-				<div class="elementor-element elementor-element-b8797b2 elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="b8797b2" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default">
-										<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-shrink" href="<?php furniq_e( 'about_b8797b2_link' ); ?>">
-						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text"><?php furniq_e( 'about_b8797b2_text' ); ?></span>
-					</span>
-					</a>
-								</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				</div>
+<section class="band about">
+  <svg class="wave" viewBox="0 0 760 340" fill="none" stroke="url(#gw)" stroke-width="1" aria-hidden="true"><defs><linearGradient id="gw"><stop offset="0" stop-color="#d99f4f" stop-opacity="0"/><stop offset=".6" stop-color="#f0c27b"/><stop offset="1" stop-color="#d99f4f" stop-opacity=".35"/></linearGradient></defs><path d="M0 300 C 210 330 330 310 470 205 S 660 120 760 20" opacity="0.85"/><path d="M0 299 C 210 320 330 297 470 198 S 660 117 760 29" opacity="0.81"/><path d="M0 299 C 210 311 330 285 470 190 S 660 114 760 37" opacity="0.78"/><path d="M0 298 C 210 301 330 273 470 183 S 660 111 760 46" opacity="0.74"/><path d="M0 297 C 210 293 330 262 470 177 S 660 109 760 55" opacity="0.70"/><path d="M0 296 C 210 285 330 251 470 171 S 660 106 760 63" opacity="0.67"/><path d="M0 296 C 210 278 330 242 470 166 S 660 104 760 72" opacity="0.63"/><path d="M0 295 C 210 271 330 234 470 162 S 660 102 760 81" opacity="0.59"/><path d="M0 294 C 210 266 330 227 470 158 S 660 101 760 89" opacity="0.56"/><path d="M0 293 C 210 262 330 221 470 156 S 660 100 760 98" opacity="0.52"/><path d="M0 293 C 210 259 330 217 470 154 S 660 99 760 107" opacity="0.48"/><path d="M0 292 C 210 256 330 214 470 154 S 660 98 760 116" opacity="0.44"/><path d="M0 291 C 210 255 330 213 470 154 S 660 98 760 124" opacity="0.41"/><path d="M0 290 C 210 255 330 213 470 156 S 660 98 760 133" opacity="0.37"/><path d="M0 290 C 210 256 330 214 470 158 S 660 98 760 142" opacity="0.33"/><path d="M0 289 C 210 258 330 216 470 161 S 660 98 760 150" opacity="0.30"/><path d="M0 288 C 210 260 330 220 470 164 S 660 99 760 159" opacity="0.26"/><path d="M0 287 C 210 263 330 223 470 168 S 660 100 760 168" opacity="0.22"/><path d="M0 287 C 210 267 330 228 470 173 S 660 101 760 176" opacity="0.19"/><path d="M0 286 C 210 270 330 232 470 177 S 660 102 760 185" opacity="0.15"/></svg>
+  <div class="wrap split">
+    <div class="shot"><img src="<?php furniq_e( 'about_vision_image' ); ?>" width="1080" height="1080" alt="Close view of a quilted beige sofa with a dark wood trim" loading="lazy"></div>
+    <div>
+      <h2><?php furniq_e( 'about_vision_title' ); ?></h2>
+      <h3><?php furniq_e( 'about_vision_h' ); ?></h3><p><?php furniq_e( 'about_vision_text' ); ?></p>
+      <h3><?php furniq_e( 'about_mission_h' ); ?></h3><p><?php furniq_e( 'about_mission_text' ); ?></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band">
+  <div class="head"><h2><?php furniq_e( 'about_gallery_title' ); ?></h2><i aria-hidden="true"></i><a class="more" href="<?php echo esc_url( furniq_resolve_link( 'shop' ) ); ?>"><?php furniq_e( 'about_gallery_more' ); ?> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="masonry">
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_1' ); ?>" width="900" height="1023" alt="Lilac corner sofa in a traditional hall" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_2' ); ?>" width="900" height="1023" alt="Four-poster cot" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_3' ); ?>" width="900" height="1023" alt="Marble dining table with grey chairs" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_4' ); ?>" width="900" height="1023" alt="Gold and beige corner sofa" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_5' ); ?>" width="900" height="1023" alt="Marble-top wooden dining table" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_6' ); ?>" width="900" height="1023" alt="Garden dining set at dusk" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_7' ); ?>" width="900" height="1023" alt="Dark wood dining set with a bench" loading="lazy"></button>
+    <button type="button" data-zoom><img src="<?php furniq_e( 'about_gallery_8' ); ?>" width="900" height="1023" alt="Brown leather recliners" loading="lazy"></button>
+  </div>
+</section>
+</main>

@@ -1,10 +1,22 @@
-# Furniq Fusion — static HTML copy
+# Furniq Fusion
 
-A static HTML copy of https://furniqfusion.com/: 53 pages (home, about, blog, contact, FAQ, shop, products, categories, tags) with all their CSS, JS, images and fonts.
+The Furniq Fusion furniture website in its dark bronze and gold design, as a static site and as a WordPress theme. Both come from the same templates.
+
+- `design/templates/` page templates (texts, sections)
+- `assets/` CSS, JavaScript, fonts and images used by both versions
+- `wordpress-theme/furniq-fusion/demo/furniq-products.csv` the products
+- `tools/build_site.py` writes the static pages, the theme and its zip file
+- `wp-content/`, `wp-includes/` files saved from the previous site. The build reads the original product photos from `wp-content/uploads`; the rest is no longer used.
+
+After changing a template, a product or a style:
+
+```bash
+python3 tools/build_site.py
+```
+
+Do not edit the `index.html` pages directly, the build overwrites them.
 
 ## Run locally
-
-Asset paths are root-relative (`/wp-content/...`), so serve the folder from a web server rather than opening the files directly:
 
 ```bash
 python3 -m http.server 8000
@@ -14,11 +26,12 @@ Then open http://localhost:8000/
 
 ## Notes
 
-- Cart, checkout, the contact form and search need the WordPress backend, so in this static copy they don't work on their own. Cart and checkout links still go to the live site.
-- Google Fonts, Google Maps and WordPress emoji load from their original hosts, as on the live site.
+- In the static site the forms open WhatsApp with the message filled in. The WordPress theme saves and emails them.
+- The heart and bag lists are kept in the visitor's browser.
+- Products whose photo is not in the repository show "Photo on request".
 
 ## WordPress theme
 
-`wordpress-theme/furniq-fusion.zip` is the same site as an editable WordPress theme
+`wordpress-theme/furniq-fusion.zip` is the same design as an editable WordPress theme
 (products via WooCommerce, blog via Posts, all texts and images in Appearance → Customize).
 See [wordpress-theme/README.md](wordpress-theme/README.md) for install and usage.

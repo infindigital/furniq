@@ -1,0 +1,90 @@
+{#section home_hero|Home page|1. Hero#}
+<main id="content">
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media" data-slides>
+    <img class="on" src="[[i:home_hero_slide1|img/hero-sofa.webp]]" width="1080" height="1080" alt="Curved beige sofa set in a warm, dark living room" fetchpriority="high">
+    <img src="[[i:home_hero_slide2|img/gallery-4.webp]]" width="900" height="1023" alt="Carved four-poster cot beside tall windows" loading="lazy">
+    <img src="[[i:home_hero_slide3|img/gallery-5.webp]]" width="900" height="1023" alt="Marble dining table with grey chairs under a chandelier" loading="lazy">
+  </div>
+  <div class="hero-arc" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="over">[[t:home_hero_over|Premium home furniture]]</p>
+      <h1>[[t:home_hero_line1|Designed for]] <em>[[t:home_hero_line2|Better Living]]</em></h1>
+      <p class="lead">[[t:home_hero_text|Thoughtfully crafted furniture that blends comfort, durability, and timeless design.]]</p>
+      <div class="btns"><a class="btn gold" href="[[u:home_hero_btn1_link|shop]]">[[t:home_hero_btn1|Explore collections]] {{i:arrow}}</a><a class="btn line" href="[[u:home_hero_btn2_link|#rooms]]"><span class="dot">{{i:image}}</span>[[t:home_hero_btn2|See our rooms]]</a></div>
+      <ul class="facts">
+        <li>{{i:gem}}<span>[[t:home_hero_fact1|Premium craftsmanship]]</span></li>
+        <li>{{i:ruler}}<span>[[t:home_hero_fact2|Customized solutions]]</span></li>
+        <li>{{i:truck}}<span>[[t:home_hero_fact3|Delivery & installation]]</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="dots" role="group" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
+</section>
+
+<nav class="wrap cats" aria-label="Shop by category">
+  <a href="((term:product_cat:sofa))">{{i:sofa}}<span>Sofas</span></a>
+  <a href="((term:product_cat:cot))">{{i:bed}}<span>Cots</span></a>
+  <a href="((term:product_cat:dining-table))">{{i:dining}}<span>Dining</span></a>
+  <a href="((term:product_cat:chair))">{{i:chair}}<span>Chairs</span></a>
+  <a href="((term:product_cat:wardrobe))">{{i:wardrobe}}<span>Wardrobes</span></a>
+  <a href="((term:product_cat:blinds-and-curtains))">{{i:curtain}}<span>Curtains</span></a>
+  <a href="((term:product_cat:glass-work))">{{i:glass}}<span>Glass work</span></a>
+  <a href="((term:product_cat:fusion))">{{i:vase}}<span>Fusion</span></a>
+</nav>
+
+{#section home_about|Home page|2. About#}
+<section class="about band">
+  {{wave}}
+  <div class="wrap split">
+    <a class="shot" href="((page:about))"><img src="[[i:home_about_image|img/about-bed.webp]]" width="1254" height="1254" alt="Black tufted cot with gold trim between two bedside lamps" loading="lazy"><span class="pill"><span class="disc">{{i:arrow}}</span>[[t:home_about_pill|Read our story]]</span></a>
+    <div>
+      <p class="over">[[t:home_about_over|About Furniq Fusion]]</p>
+      <h2>[[t:home_about_title|Build the foundation of modern living]]</h2>
+      <p>[[t:home_about_text|We believe furniture is more than décor. It shapes the way you live, relax, and connect. Our curated collection combines quality craftsmanship, contemporary aesthetics, and lasting comfort.]]</p>
+      <dl class="stats"><div><dt>[[t:home_stat1_label|Happy customers]]</dt><dd>[[t:home_stat1|500+]]</dd></div><div><dt>[[t:home_stat2_label|Furniture designs]]</dt><dd>[[t:home_stat2|100+]]</dd></div></dl>
+      <a class="btn gold" href="[[u:home_about_btn_link|page:about]]">[[t:home_about_btn|Learn more]] {{i:arrow}}</a>
+    </div>
+  </div>
+</section>
+
+{#section home_products|Home page|3. Featured collection#}
+<section class="wrap band">
+  <div class="head"><h2>[[t:home_products_title|Featured collection]]</h2><i aria-hidden="true"></i><a class="more" href="((shop))">[[t:home_products_more|View all products]] {{i:arrow}}</a></div>
+  {{home_products}}
+</section>
+
+{#section home_banner|Home page|4. Dream home banner#}
+<section class="wrap band">
+  <div class="dream">
+    {{wave}}
+    <h2><span>[[t:home_banner_line1|Design your]]</span> <b>[[t:home_banner_line2|Dream Home]]</b></h2>
+    <div class="dream-text"><p>[[t:home_banner_text|Furniture and interior options suited to your space, from selection to installation.]]</p><a class="btn gold" href="[[u:home_banner_btn_link|page:contact]]">[[t:home_banner_btn|Plan your room]] {{i:arrow}}</a></div>
+    <img src="[[i:home_banner_image|img/banner.webp]]" width="1254" height="1254" alt="Wooden armchair with a tan leather seat beside a bookshelf" loading="lazy">
+  </div>
+</section>
+
+{#section home_gallery|Home page|5. Rooms gallery#}
+<section class="wrap band" id="rooms">
+  <div class="head"><h2>[[t:home_gallery_title|Rooms by Furniq Fusion]]</h2><i aria-hidden="true"></i><a class="more" href="((page:about))">[[t:home_gallery_more|View more]] {{i:arrow}}</a></div>
+  <div class="rooms">
+    <button type="button" data-zoom><img src="[[i:home_gallery_1|img/gallery-11.webp]]" width="900" height="1023" alt="Gold and beige corner sofa under a chandelier" loading="lazy"></button>
+    <button type="button" data-zoom><img src="[[i:home_gallery_2|img/gallery-10.webp]]" width="900" height="1023" alt="Three brown leather recliners" loading="lazy"></button>
+    <button type="button" data-zoom><img src="[[i:home_gallery_3|img/gallery-6.webp]]" width="900" height="1023" alt="Marble dining table with gold legs" loading="lazy"></button>
+    <button type="button" data-zoom><img src="[[i:home_gallery_4|img/gallery-3.webp]]" width="900" height="1023" alt="Carved gold and grey tufted cot" loading="lazy"></button>
+    <button type="button" data-zoom><img src="[[i:home_gallery_5|img/gallery-8.webp]]" width="900" height="1023" alt="Outdoor wooden dining set on a deck" loading="lazy"></button>
+  </div>
+</section>
+
+{#section home_why|Home page|6. Why Furniq Fusion#}
+<section class="wrap band why">
+  <h2>[[t:home_why_title|What makes Furniq Fusion different]]</h2>
+  <dl>
+    <div><dt>[[t:home_why1_title|Premium craftsmanship]]</dt><dd>[[t:home_why1_text|Built with quality materials for long-lasting performance.]]</dd></div>
+    <div><dt>[[t:home_why2_title|Modern designs]]</dt><dd>[[t:home_why2_text|Contemporary furniture tailored for today’s homes.]]</dd></div>
+    <div><dt>[[t:home_why3_title|Customized solutions]]</dt><dd>[[t:home_why3_text|Furniture and interior options suited to your unique needs.]]</dd></div>
+    <div><dt>[[t:home_why4_title|Trusted service]]</dt><dd>[[t:home_why4_text|Professional guidance from selection to installation.]]</dd></div>
+  </dl>
+</section>
+</main>

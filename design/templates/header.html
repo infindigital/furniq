@@ -1,0 +1,17 @@
+{#section header|Header|Header#}
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="((home))" aria-label="Furniq Fusion home"><img src="{{logo_url}}" width="287" height="82" alt="Furniq Fusion Furniture"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      {{menu}}
+      <div class="nav-extra"><a class="btn gold" href="{{whatsapp_url}}" target="_blank" rel="noopener">[[t:header_whatsapp_text|WhatsApp us]]</a><a href="tel:{{phone_digits}}">{{phone}}</a></div>
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" data-open="search" aria-label="Search products">{{i:search}}</button>
+      <button class="tool" type="button" data-open="saved" aria-label="Saved pieces">{{i:heart}}<span class="count" data-count="saved" hidden></span></button>
+      <button class="tool" type="button" data-open="enquiry" aria-label="Enquiry list">{{i:bag}}<span class="count" data-count="enquiry" hidden></span></button>
+      <button class="tool burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">{{i:menu}}</button>
+    </div>
+  </div>
+</header>

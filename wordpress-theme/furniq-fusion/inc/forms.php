@@ -1,7 +1,6 @@
 <?php
 /**
- * Receives the enquiry / contact forms (the original Elementor form markup and
- * script are kept; this answers their AJAX request) and emails them.
+ * Receives the enquiry / contact forms (sent by assets/js/site.js) and emails them.
  * Every submission is also saved under Tools → Furniq enquiries.
  *
  * @package Furniq_Fusion

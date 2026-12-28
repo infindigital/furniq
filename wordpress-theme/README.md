@@ -1,7 +1,6 @@
 # Furniq Fusion – WordPress theme
 
-The furniqfusion.com design as a normal WordPress theme. Pages look exactly like the
-original site. Products come from **WooCommerce**, blog posts are normal WordPress
+The dark bronze and gold Furniq Fusion design as a normal WordPress theme. Products come from **WooCommerce**, blog posts are normal WordPress
 **Posts**, and every text, image, button and link can be changed in
 **Appearance → Customize**. Elementor is **not** needed.
 
@@ -14,7 +13,8 @@ original site. Products come from **WooCommerce**, blog posts are normal WordPre
 
    When the theme is activated it creates (or reuses) the Home, About, Blog, FAQ and
    Contact pages, sets Home as the front page and Blog as the posts page, and builds the
-   header menu (Home, About, Shop, Blog, FAQ, Contact). Nothing existing is deleted.
+   header menu (Home, About, Shop, Blog, FAQ, Contact). The Shop item lists the product
+   categories by itself. Nothing existing is deleted.
 3. **Optional – start with the original 147 products:** the dashboard shows a
    *Furniq Fusion* notice with a **Download products file** button. Then go to
    **Products → Import**, upload that file, click **Continue** and **Run the importer**.
@@ -33,7 +33,7 @@ only appears on a site with no products at all).
    pages are reused and shown in the Furniq design; the Blog page starts listing your
    posts. WooCommerce stays as it is.
 3. Check the site, then you can deactivate **Elementor, Pro Elements, ElementsKit and
-   Happy Addons** – the theme contains everything it needs from them. (Keep them if you
+   Happy Addons** – the theme does not use them. (Keep them if you
    use them for other pages.) Deactivating does not delete anything.
 4. Analytics plugins (Site Kit, MonsterInsights, Meta Pixel…) keep working unchanged.
 
@@ -62,15 +62,15 @@ only appears on a site with no products at all).
 | Categories / Tags          | *Product categories* / *Product tags* (right column)      |
 | Shown on the home page     | Click the ☆ star in **Products → All Products** to make it *featured* |
 
-Prices are optional. With no price the button says **Read more** (like the original);
-with a price WooCommerce shows **Add to cart** and the cart/checkout work.
+Prices are optional. With no price the gold button adds the piece to the
+visitor's enquiry list; with a price it adds it to the WooCommerce cart.
 
 The **Enquire Now** button opens the enquiry popup with the product name filled in.
-**Whatsapp Us** goes to the link set in *Customize → Furniq: Contact & social*.
+**WhatsApp us** opens a chat that names the product (or the link set in *Customize → Furniq: Contact & social*).
 
-The home page "Our Collections" cards link to the product categories with the slugs
-`cot`, `wardrobe`, `chair`, `fusion`, `blinds-and-curtains`, `sofa`, `dining-table`
-and `glass-work`. Card texts and icons are editable in the Customizer.
+The category tiles, the Shop menu and the filter buttons link to the product categories
+with the slugs `sofa`, `cot`, `dining-table`, `chair`, `wardrobe`, `blinds-and-curtains`,
+`glass-work` and `fusion`.
 
 ## Add a blog post
 
@@ -85,14 +85,15 @@ search results and comments work too.
 
 - **Furniq: Home page / About page / Blog page / FAQ page / Contact page / Shop page /
   Single product page** – one section per page section, every heading, paragraph, button
-  text and link, counter number and image.
+  text and link, number and image.
 - **Furniq: Header / Footer / Enquiry popup**.
 - **Furniq: Contact & social** – phone, emails, WhatsApp number and message, Facebook,
   Instagram, X and LinkedIn links, and where form enquiries are sent.
-- **Site Identity → Logo** – replaces the logo in the header.
+- **Site Identity → Logo for dark background** – replaces the logo in the header and footer (use light lettering).
 - **Menus → Main menu (header)** – the header links (dropdown sub-items are supported).
 
-Leaving a field empty brings back the original text or image.
+Leaving a field empty brings back the default text or image. Texts changed in version 1 of
+the theme have to be entered again, except phone, email, WhatsApp and social links.
 
 ## Forms
 
@@ -108,12 +109,12 @@ Developers can pass each submission elsewhere (e.g. a newsletter list) with the
 
 ## For developers
 
-The theme is generated from the static copy at the root of this repository:
+The theme is generated from `design/templates` and `assets` at the root of this repository:
 
 ```bash
-python3 tools/build_theme.py          # re-creates parts/generated, inc/fields.php, assets/
+python3 tools/build_site.py           # parts/generated, inc/fields.php, assets/ and the zip
 python3 tools/export_products_csv.py  # re-exports demo/furniq-products.csv from the live site
 ```
 
 Hand-written files: `functions.php`, `inc/` (except `fields.php`), the template files,
-`parts/*.php` and `assets/css/furniq.css`.
+`woocommerce/` and `parts/content-wrap-*.php`.

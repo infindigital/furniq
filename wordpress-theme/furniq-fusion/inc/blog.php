@@ -1,6 +1,6 @@
 <?php
 /**
- * Blog posts in the ElementsKit "image card" layout of the original Blog page.
+ * Blog post cards.
  *
  * @package Furniq_Fusion
  */
@@ -23,33 +23,46 @@ add_action(
  * One post card.
  */
 function furniq_post_card() {
-	$link = get_permalink();
 	?>
-	<div class="ekit-col-4">
-		<div class="elementskit-post-image-card">
-			<?php if ( has_post_thumbnail() ) : ?>
-				<div class="elementskit-entry-header">
-					<a href="<?php echo esc_url( $link ); ?>" class="elementskit-entry-thumb">
-						<?php the_post_thumbnail( 'medium_large', array( 'alt' => the_title_attribute( array( 'echo' => false ) ) ) ); ?>
-					</a>
-				</div>
-			<?php endif; ?>
-			<div class="elementskit-post-body ">
-				<div class="post-meta-list">
-					<span class="meta-date">
-						<i aria-hidden="true" class="icon icon-calendar3"></i>
-						<span class="meta-date-text"><?php echo esc_html( get_the_date() ); ?></span>
-					</span>
-				</div>
-				<h2 class="entry-title"><a href="<?php echo esc_url( $link ); ?>"><?php the_title(); ?></a></h2>
-				<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
-				<div class="btn-wraper">
-					<a href="<?php echo esc_url( $link ); ?>" class="elementskit-btn whitespace--normal"><?php esc_html_e( 'Read More', 'furniq-fusion' ); ?></a>
-				</div>
-			</div>
+	<article class="post-card">
+		<?php the_post_thumbnail( 'medium_large', array( 'alt' => '' ) ); ?>
+		<div>
+			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+			<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+			<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
 		</div>
-	</div>
+	</article>
 	<?php
+}
+
+/**
+ * Cards of the current archive or search, with page links.
+ */
+function furniq_post_list() {
+	if ( ! have_posts() ) {
+		echo '<p>' . esc_html__( 'Nothing found.', 'furniq-fusion' ) . '</p>';
+		return;
+	}
+	echo '<div class="posts">';
+	while ( have_posts() ) {
+		the_post();
+		furniq_post_card();
+	}
+	echo '</div>';
+	furniq_post_pages();
+}
+
+/**
+ * Page links under a list of posts.
+ */
+function furniq_post_pages() {
+	the_posts_pagination(
+		array(
+			'mid_size'  => 1,
+			'prev_text' => '&larr;',
+			'next_text' => '&rarr;',
+		)
+	);
 }
 
 /**
@@ -65,27 +78,24 @@ function furniq_blog_posts() {
 		)
 	);
 	if ( ! $q->have_posts() ) {
-		echo '<div class="ekit-col-12"><p class="furniq-no-posts">' . esc_html__( 'No posts yet. Add one in Posts → Add New.', 'furniq-fusion' ) . '</p></div>';
+		?>
+		<div class="empty"><div>
+			<h2><?php esc_html_e( 'No posts yet', 'furniq-fusion' ); ?></h2>
+			<p><?php esc_html_e( 'New posts will show here. Until then, have a look at rooms with our furniture.', 'furniq-fusion' ); ?></p>
+			<a class="btn gold" href="<?php echo esc_url( home_url( '/#rooms' ) ); ?>"><?php esc_html_e( 'See our rooms', 'furniq-fusion' ); ?></a>
+		</div><img src="<?php echo esc_url( FURNIQ_URI . '/assets/img/gallery-2.webp' ); ?>" width="900" height="1023" alt=""></div>
+		<?php
 		return;
 	}
+	echo '<div class="posts">';
 	while ( $q->have_posts() ) {
 		$q->the_post();
 		furniq_post_card();
 	}
-	if ( $q->max_num_pages > 1 ) {
-		echo '<div class="ekit-col-12 furniq-pagination">';
-		if ( is_home() ) {
-			the_posts_pagination(
-				array(
-					'mid_size'  => 1,
-					'prev_text' => '&larr;',
-					'next_text' => '&rarr;',
-				)
-			);
-		}
-		echo '</div>';
-	}
-	if ( ! is_home() ) {
+	echo '</div>';
+	if ( is_home() ) {
+		furniq_post_pages();
+	} else {
 		wp_reset_postdata();
 	}
 }

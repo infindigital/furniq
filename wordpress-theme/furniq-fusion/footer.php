@@ -7,7 +7,6 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-</div><!-- #content -->
 <?php furniq_part( 'footer' ); ?>
 
 <?php wp_footer(); ?>

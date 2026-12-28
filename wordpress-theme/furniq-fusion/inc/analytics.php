@@ -121,12 +121,9 @@ add_action(
 		if (typeof window.gtag === 'function') { window.gtag('event', name, params || {}); }
 		if (window.dataLayer && typeof window.gtag !== 'function') { window.dataLayer.push(Object.assign({ event: name }, params || {})); }
 	}
-	if (window.jQuery) {
-		jQuery(document).on('submit_success', '.elementor-form', function () {
-			var product = jQuery(this).find('[name="form_fields[field_a0eac2e]"]').val() || '';
-			track('generate_lead', { form_name: this.getAttribute('name') || 'form', product_name: product, page_path: location.pathname });
-		});
-	}
+	document.addEventListener('furniq:sent', function (e) {
+		track('generate_lead', { form_name: e.detail.form, product_name: e.detail.product, page_path: location.pathname });
+	});
 	document.addEventListener('click', function (e) {
 		var a = e.target.closest ? e.target.closest('a[href*="whatsapp.com"], a[href*="wa.me"], a[href*="wa.link"]') : null;
 		if (a) { track('whatsapp_click', { page_path: location.pathname, link_url: a.href }); }

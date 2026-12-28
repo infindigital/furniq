@@ -1,0 +1,17 @@
+{#section product_actions|Single product page|1. Buttons#}
+<main id="content">
+<div class="wrap crumbs"><a href="((shop))">Shop</a>{{product_crumb}}</div>
+<section class="wrap product">
+  <div class="product-media">{{product_gallery}}</div>
+  <div class="product-info">
+    <h1>{{product_title}}</h1>
+    {{product_price}}
+    <div class="rich">{{product_short}}</div>
+    {{product_cart}}
+    <div class="btns"><button class="btn gold" type="button" data-enquire="{{product_name_attr}}">[[t:product_enquire_text|Enquire now]]</button><a class="btn line" href="{{product_whatsapp}}" target="_blank" rel="noopener">{{i:whatsapp}}[[t:product_whatsapp_text|WhatsApp us]]</a>{{product_save}}</div>
+    {{product_meta}}
+  </div>
+</section>
+{{product_description}}
+{{related}}
+</main>

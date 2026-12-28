@@ -21,8 +21,8 @@ get_template_part( 'parts/content-wrap-start' );
 while ( have_posts() ) :
 	the_post();
 	?>
-	<article id="post-<?php the_ID(); ?>" <?php post_class( 'furniq-entry' ); ?>>
-		<div class="furniq-entry-content"><?php the_content(); ?></div>
+	<article id="post-<?php the_ID(); ?>" <?php post_class( furniq_is_wide() ? '' : 'entry' ); ?>>
+		<div class="rich"><?php the_content(); ?></div>
 		<?php
 		wp_link_pages();
 		if ( comments_open() || get_comments_number() ) {

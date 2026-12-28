@@ -1,0 +1,19 @@
+{#section contact_form|Contact page|2. Details and form (also on FAQ)#}
+<section class="wrap band">
+  <div class="contact">
+    <div class="contact-info"><img src="[[i:contact_image|img/gallery-6.webp]]" width="900" height="1023" alt="" loading="lazy">
+      <dl>{{address}}
+        <div><dt>Telephone</dt><dd><a href="tel:{{phone_digits}}">{{phone}}</a></dd></div>
+        <div><dt>Email us</dt><dd><a href="mailto:{{email_footer}}">{{email_footer}}</a></dd></div>
+        <div><dt>Working hours</dt><dd>{{hours}}</dd></div>
+      </dl></div>
+    <form class="form" data-form="contact">
+      <h2>[[t:contact_form_title|Get in touch]]</h2>
+      <label>Name<input name="form_fields[name]" autocomplete="name"></label>
+      <label>Email<input type="email" name="form_fields[email]" autocomplete="email" required></label>
+      <label>Message<textarea name="form_fields[message]" rows="5"></textarea></label>
+      <button class="btn gold" type="submit">{{send_label}}</button>
+      <p class="form-note" role="status"></p>
+    </form>
+  </div>
+</section>

@@ -8,9 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Generated data: editable fields, Customizer sections, assets per page.
+ * Generated data: editable fields, Customizer sections, icons and menu categories.
  *
- * @param string $key fields|sections|assets|body_classes.
+ * @param string $key fields|sections|icons|categories.
  * @return array
  */
 function furniq_data( $key ) {
@@ -116,8 +116,8 @@ function furniq_resolve_link( $token ) {
 	if ( 0 === strpos( $token, 'product:' ) ) {
 		return furniq_product_url( substr( $token, 8 ) );
 	}
-	if ( '#' === $token ) {
-		return '#';
+	if ( 0 === strpos( $token, '#' ) ) {
+		return $token;
 	}
 	return $token;
 }
@@ -196,29 +196,18 @@ function furniq_product_url( $slug ) {
 }
 
 /**
- * URL with slashes escaped, for use inside JSON in an HTML attribute.
- *
- * @param string $url URL.
- * @return string
- */
-function furniq_json_url( $url ) {
-	return str_replace( '/', '\/', esc_url( $url ) );
-}
-
-/**
- * Header logo: the WordPress Site Logo, or the original Furniq Fusion logo.
+ * Logo for the dark header and footer: the "Logo for dark background" from
+ * Customize → Site Identity, or the light Furniq Fusion logo of the theme. The normal
+ * Site Logo is not used because dark lettering would disappear on this design.
  *
  * @return string
  */
 function furniq_logo_url() {
-	$id = get_theme_mod( 'custom_logo' );
-	if ( $id ) {
-		$src = wp_get_attachment_image_url( $id, 'full' );
-		if ( $src ) {
-			return $src;
-		}
+	$url = get_theme_mod( 'furniq_logo_light', '' );
+	if ( $url ) {
+		return $url;
 	}
-	return FURNIQ_URI . '/assets/wp-content/uploads/2026/05/cropped-Untitled-design-2026-02-02T101005.227-e1776752494293.png';
+	return FURNIQ_URI . '/assets/img/logo-light.png';
 }
 
 /**
@@ -291,33 +280,6 @@ function furniq_context() {
 }
 
 /**
- * Asset set used by a context (generic pages reuse the blog design).
- *
- * @return string
- */
-function furniq_asset_set() {
-	$ctx = furniq_context();
-	return 'generic' === $ctx ? 'blog' : $ctx;
-}
-
-/**
- * Elementor frontend "post" config for the current page.
- *
- * @return string JSON.
- */
-function furniq_elementor_post_json() {
-	$id = get_queried_object_id();
-	return wp_json_encode(
-		array(
-			'id'            => (int) $id,
-			'title'         => rawurlencode( wp_get_document_title() ),
-			'excerpt'       => '',
-			'featuredImage' => $id && has_post_thumbnail( $id ) ? get_the_post_thumbnail_url( $id, 'large' ) : false,
-		)
-	);
-}
-
-/**
  * Include a generated template part.
  *
  * @param string $name File name without .php inside parts/generated.
@@ -349,4 +311,57 @@ function furniq_banner_title() {
 		return wp_strip_all_tags( get_the_archive_title() );
 	}
 	return get_bloginfo( 'name' );
+}
+
+/**
+ * Inline line icon.
+ *
+ * @param string $name Icon name.
+ * @return string
+ */
+function furniq_icon( $name ) {
+	$icons = furniq_data( 'icons' );
+	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
+}
+
+/**
+ * Phone number for tel: links.
+ *
+ * @return string
+ */
+function furniq_phone_href() {
+	return preg_replace( '/[^\d+]/', '', furniq_mod( 'phone' ) );
+}
+
+/**
+ * Address row on the Contact page, only when an address is entered in the Customizer.
+ */
+function furniq_address() {
+	$address = furniq_mod( 'address' );
+	if ( $address ) {
+		echo '<div><dt>' . esc_html__( 'Address', 'furniq-fusion' ) . '</dt><dd>' . wp_kses_post( $address ) . '</dd></div>';
+	}
+}
+
+/**
+ * Social links that have an address.
+ */
+function furniq_social() {
+	echo '<div class="social">';
+	foreach ( array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'twitter' => 'X', 'linkedin' => 'LinkedIn' ) as $id => $label ) {
+		$url = furniq_mod( $id );
+		if ( $url && '#' !== $url ) {
+			echo '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $label ) . '">' . furniq_icon( $id ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput -- theme icon.
+		}
+	}
+	echo '</div>';
+}
+
+/**
+ * Cart, checkout and account pages need the full width.
+ *
+ * @return bool
+ */
+function furniq_is_wide() {
+	return function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() );
 }
