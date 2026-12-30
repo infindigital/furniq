@@ -111,7 +111,7 @@ get_header();
 		<?php furniq_home_products(); ?>
 	</section>
 	<section class="custom">
-		<?php furniq_img( 'home_custom_photo', '', '(min-width: 800px) 58vw, 100vw' ); ?>
+		<?php furniq_img( 'home_custom_photo', '', '(min-width: 800px) 33vw, 100vw' ); ?>
 		<div class="custom-text">
 			<h2><?php furniq_e( 'home_custom_title' ); ?></h2>
 			<p><?php furniq_e( 'home_custom_text' ); ?></p>
