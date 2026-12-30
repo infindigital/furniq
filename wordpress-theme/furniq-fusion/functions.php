@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FURNIQ_VERSION', '2.0.0' );
+define( 'FURNIQ_VERSION', '2.1.0' );
 define( 'FURNIQ_DIR', get_template_directory() );
 define( 'FURNIQ_URI', get_template_directory_uri() );
 
