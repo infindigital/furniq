@@ -1,7 +1,7 @@
 <?php
 /**
  * Appearance → Customize: one panel per page, one section per page section,
- * one control per text / image / link. Defaults are the original content.
+ * one control per text / image / link. Defaults are in inc/fields.php.
  *
  * @package Furniq_Fusion
  */

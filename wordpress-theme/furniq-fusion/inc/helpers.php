@@ -8,9 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Generated data: editable fields, Customizer sections, assets per page.
+ * Editable fields and Customizer sections (inc/fields.php).
  *
- * @param string $key fields|sections|assets|body_classes.
+ * @param string $key fields|sections.
  * @return array
  */
 function furniq_data( $key ) {
@@ -196,16 +196,6 @@ function furniq_product_url( $slug ) {
 }
 
 /**
- * URL with slashes escaped, for use inside JSON in an HTML attribute.
- *
- * @param string $url URL.
- * @return string
- */
-function furniq_json_url( $url ) {
-	return str_replace( '/', '\/', esc_url( $url ) );
-}
-
-/**
  * Header logo: the WordPress Site Logo, or the original Furniq Fusion logo.
  *
  * @return string
@@ -218,7 +208,7 @@ function furniq_logo_url() {
 			return $src;
 		}
 	}
-	return FURNIQ_URI . '/assets/wp-content/uploads/2026/05/cropped-Untitled-design-2026-02-02T101005.227-e1776752494293.png';
+	return FURNIQ_URI . '/assets/img/logo.png';
 }
 
 /**
@@ -291,42 +281,80 @@ function furniq_context() {
 }
 
 /**
- * Asset set used by a context (generic pages reuse the blog design).
+ * Print an <img> for an image field. Theme photos carry their real size; photos
+ * picked from the media library also get WordPress' responsive sizes.
  *
- * @return string
+ * @param string $id    Field id.
+ * @param string $alt   Alternative text.
+ * @param string $sizes The sizes attribute.
+ * @param bool   $eager Load straight away (for the first screen).
  */
-function furniq_asset_set() {
-	$ctx = furniq_context();
-	return 'generic' === $ctx ? 'blog' : $ctx;
-}
-
-/**
- * Elementor frontend "post" config for the current page.
- *
- * @return string JSON.
- */
-function furniq_elementor_post_json() {
-	$id = get_queried_object_id();
-	return wp_json_encode(
-		array(
-			'id'            => (int) $id,
-			'title'         => rawurlencode( wp_get_document_title() ),
-			'excerpt'       => '',
-			'featuredImage' => $id && has_post_thumbnail( $id ) ? get_the_post_thumbnail_url( $id, 'large' ) : false,
-		)
-	);
-}
-
-/**
- * Include a generated template part.
- *
- * @param string $name File name without .php inside parts/generated.
- */
-function furniq_part( $name ) {
-	$file = FURNIQ_DIR . '/parts/generated/' . $name . '.php';
-	if ( file_exists( $file ) ) {
-		include $file;
+function furniq_img( $id, $alt = '', $sizes = '100vw', $eager = false ) {
+	$url  = furniq_mod( $id );
+	$attr = $eager ? ' fetchpriority="high"' : ' loading="lazy"';
+	$base = FURNIQ_URI . '/assets/';
+	if ( 0 === strpos( $url, $base ) ) {
+		$file = FURNIQ_DIR . '/assets/' . rawurldecode( substr( $url, strlen( $base ) ) );
+		$size = file_exists( $file ) ? getimagesize( $file ) : false;
+		if ( $size ) {
+			$attr .= ' width="' . (int) $size[0] . '" height="' . (int) $size[1] . '"';
+		}
+	} else {
+		$att = attachment_url_to_postid( $url );
+		if ( $att ) {
+			echo wp_get_attachment_image(
+				$att,
+				'full',
+				false,
+				array(
+					'alt'           => $alt,
+					'sizes'         => $sizes,
+					'loading'       => $eager ? 'eager' : 'lazy',
+					'fetchpriority' => $eager ? 'high' : 'auto',
+				)
+			);
+			return;
+		}
 	}
+	echo '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"' . $attr . ' decoding="async">'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from integers above.
+}
+
+/**
+ * Line icon.
+ *
+ * @param string $name Icon name.
+ */
+function furniq_icon( $name ) {
+	$paths = array(
+		'arrow'     => '<path d="M4 12h16M14 6l6 6-6 6"/>',
+		'search'    => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+		'bag'       => '<path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>',
+		'menu'      => '<path d="M4 8h16M4 16h16"/>',
+		'close'     => '<path d="m6 6 12 12M18 6 6 18"/>',
+		'chat'      => '<path d="M20.5 11.5a8.3 8.3 0 0 1-12.3 7.3L3.5 20.5l1.7-4.7a8.3 8.3 0 1 1 15.3-4.3Z"/>',
+		'craft'     => '<path d="M4 9 9 4l11 11-5 5L4 9Z"/><path d="m7.5 12.5 2-2M10.5 15.5l3-3M13.5 18.5l2-2"/>',
+		'chair'     => '<path d="M7 3.5h10v9H7zM5.5 12.5h13V16h-13zM7 16l-1 4.5M17 16l1 4.5"/>',
+		'custom'    => '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+		'service'   => '<path d="M2.5 6h11.5v11H2.5zM14 10h4l3.5 3.5V17H14z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+		'facebook'  => '<path d="M14.5 21v-8h2.800l.4-3.200h-3.200V7.900c0-.9.3-1.600 1.600-1.600h1.700V3.5A20 20 0 0 0 15.3 3.400c-2.5 0-4.100 1.5-4.100 4.200v2.200H8.400V13h2.800v8" />',
+		'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+		'twitter'   => '<path d="m4 4 16 16M20 4 4 20"/>',
+		'linkedin'  => '<path d="M5 9.5V20M5 5v.01M10 20V9.5M10 14c0-2.5 1.5-4.5 4.5-4.5S19 11.5 19 14v6"/>',
+	);
+	if ( isset( $paths[ $name ] ) ) {
+		echo '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>'; // phpcs:ignore WordPress.Security.EscapeOutput -- static markup.
+	}
+}
+
+/**
+ * Heading band at the top of inner pages.
+ *
+ * @param string $title Heading.
+ * @param string $text  Short text (may contain basic HTML).
+ * @param string $photo Image field id, or empty for a band without a photo.
+ */
+function furniq_page_head( $title, $text = '', $photo = '' ) {
+	get_template_part( 'parts/page-head', null, compact( 'title', 'text', 'photo' ) );
 }
 
 /**
@@ -346,6 +374,9 @@ function furniq_banner_title() {
 		return __( 'Page not found', 'furniq-fusion' );
 	}
 	if ( is_archive() ) {
+		if ( is_category() || is_tag() || is_tax() ) {
+			return single_term_title( '', false );
+		}
 		return wp_strip_all_tags( get_the_archive_title() );
 	}
 	return get_bloginfo( 'name' );

@@ -1,7 +1,7 @@
 # Furniq Fusion – WordPress theme
 
-The furniqfusion.com design as a normal WordPress theme. Pages look exactly like the
-original site. Products come from **WooCommerce**, blog posts are normal WordPress
+Version 2: a redesign of furniqfusion.com as a normal WordPress theme, with warm full-width
+photography, serif headings and a shop built around enquiries. The logo is unchanged. Products come from **WooCommerce**, blog posts are normal WordPress
 **Posts**, and every text, image, button and link can be changed in
 **Appearance → Customize**. Elementor is **not** needed.
 
@@ -37,6 +37,18 @@ only appears on a site with no products at all).
    use them for other pages.) Deactivating does not delete anything.
 4. Analytics plugins (Site Kit, MonsterInsights, Meta Pixel…) keep working unchanged.
 
+**Coming from version 1 of this theme:** upload the new zip and choose *Replace current
+with uploaded*. Texts, links and contact details changed in the Customizer carry over;
+settings for parts that no longer exist (second hero slide, line icons on the category
+cards, 01–04 numbers, the material list on product pages) are ignored.
+
+## Before going live
+
+- **Address:** the old site showed a sample address (“42 Puffin Street, Puffinville”) and a
+  map of London. Both are gone. Fill in *Customize → Furniq: Contact page → Address* and the
+  address and a map of it appear on the Contact page.
+- **X and LinkedIn** icons are hidden until you add their links in *Contact & social*.
+
 ## Analytics
 
 **Appearance → Customize → Furniq: Analytics & tracking**
@@ -62,15 +74,15 @@ only appears on a site with no products at all).
 | Categories / Tags          | *Product categories* / *Product tags* (right column)      |
 | Shown on the home page     | Click the ☆ star in **Products → All Products** to make it *featured* |
 
-Prices are optional. With no price the button says **Read more** (like the original);
-with a price WooCommerce shows **Add to cart** and the cart/checkout work.
+Prices are optional. With no price customers send an enquiry;
+with a price **Add to cart** appears as well and the cart/checkout work.
 
 The **Enquire Now** button opens the enquiry popup with the product name filled in.
 **Whatsapp Us** goes to the link set in *Customize → Furniq: Contact & social*.
 
-The home page "Our Collections" cards link to the product categories with the slugs
+The home page "Shop by Category" cards link to the product categories with the slugs
 `cot`, `wardrobe`, `chair`, `fusion`, `blinds-and-curtains`, `sofa`, `dining-table`
-and `glass-work`. Card texts and icons are editable in the Customizer.
+and `glass-work`. Card texts and photos are editable in the Customizer.
 
 ## Add a blog post
 
@@ -92,7 +104,7 @@ search results and comments work too.
 - **Site Identity → Logo** – replaces the logo in the header.
 - **Menus → Main menu (header)** – the header links (dropdown sub-items are supported).
 
-Leaving a field empty brings back the original text or image.
+Leaving a field empty brings back the default text or image.
 
 ## Forms
 
@@ -108,12 +120,15 @@ Developers can pass each submission elsewhere (e.g. a newsletter list) with the
 
 ## For developers
 
-The theme is generated from the static copy at the root of this repository:
+Plain PHP templates, one stylesheet and one small script, no build step:
+
+- `inc/fields.php` – every editable text/image with its default. Add a line there and print
+  it with `furniq_e( 'id' )` or `furniq_img( 'id' )`; the Customizer control is automatic.
+- `front-page.php`, `parts/`, `woocommerce/` – the pages.
+- `assets/css/theme.css`, `assets/js/theme.js`.
+- Fonts (Newsreader, DM Sans) are served from the theme under the SIL Open Font License.
 
 ```bash
-python3 tools/build_theme.py          # re-creates parts/generated, inc/fields.php, assets/
+bash tools/build_zip.sh               # re-creates wordpress-theme/furniq-fusion.zip
 python3 tools/export_products_csv.py  # re-exports demo/furniq-products.csv from the live site
 ```
-
-Hand-written files: `functions.php`, `inc/` (except `fields.php`), the template files,
-`parts/*.php` and `assets/css/furniq.css`.

@@ -8,39 +8,34 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-get_template_part( 'parts/content-wrap-start' );
 while ( have_posts() ) :
 	the_post();
 	?>
-	<article id="post-<?php the_ID(); ?>" <?php post_class( 'furniq-entry furniq-single' ); ?>>
-		<div class="furniq-entry-meta">
-			<span class="furniq-date"><i aria-hidden="true" class="icon icon-calendar3"></i> <?php echo esc_html( get_the_date() ); ?></span>
+	<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-single' ); ?>>
+		<header class="wrap post-head">
+			<p class="post-date"><?php echo esc_html( get_the_date() ); ?><?php if ( has_category() ) : ?> <?php esc_html_e( 'in', 'furniq-fusion' ); ?> <?php the_category( ', ' ); ?><?php endif; ?></p>
+			<h1><?php the_title(); ?></h1>
+		</header>
+		<?php if ( has_post_thumbnail() ) : ?>
+			<div class="wrap post-photo"><?php the_post_thumbnail( 'full', array( 'alt' => '' ) ); ?></div>
+		<?php endif; ?>
+		<div class="wrap">
+			<div class="prose"><?php the_content(); ?></div>
 			<?php
-			$cats = get_the_category_list( ', ' );
-			if ( $cats ) {
-				echo '<span class="furniq-cats">' . wp_kses_post( $cats ) . '</span>';
+			wp_link_pages();
+			the_tags( '<p class="post-tags">' . esc_html__( 'Tags:', 'furniq-fusion' ) . ' ', ', ', '</p>' );
+			the_post_navigation(
+				array(
+					'prev_text' => '<span>' . esc_html__( 'Previous', 'furniq-fusion' ) . '</span> %title',
+					'next_text' => '<span>' . esc_html__( 'Next', 'furniq-fusion' ) . '</span> %title',
+				)
+			);
+			if ( comments_open() || get_comments_number() ) {
+				comments_template();
 			}
 			?>
 		</div>
-		<?php if ( has_post_thumbnail() ) : ?>
-			<div class="furniq-entry-thumb"><?php the_post_thumbnail( 'large' ); ?></div>
-		<?php endif; ?>
-		<div class="furniq-entry-content"><?php the_content(); ?></div>
-		<?php
-		wp_link_pages();
-		the_tags( '<div class="furniq-entry-tags">' . esc_html__( 'Tags:', 'furniq-fusion' ) . ' ', ', ', '</div>' );
-		the_post_navigation(
-			array(
-				'prev_text' => '&larr; %title',
-				'next_text' => '%title &rarr;',
-			)
-		);
-		if ( comments_open() || get_comments_number() ) {
-			comments_template();
-		}
-		?>
 	</article>
 	<?php
 endwhile;
-get_template_part( 'parts/content-wrap-end' );
 get_footer();

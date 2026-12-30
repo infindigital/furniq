@@ -7,11 +7,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FURNIQ_VERSION', '1.0.0' );
+define( 'FURNIQ_VERSION', '2.0.0' );
 define( 'FURNIQ_DIR', get_template_directory() );
 define( 'FURNIQ_URI', get_template_directory_uri() );
-define( 'FURNIQ_A', esc_url( FURNIQ_URI . '/assets' ) );
-define( 'FURNIQ_AJ', str_replace( '/', '\/', FURNIQ_A ) );
 
 require FURNIQ_DIR . '/inc/helpers.php';
 require FURNIQ_DIR . '/inc/setup.php';

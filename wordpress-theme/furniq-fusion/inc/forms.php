@@ -1,13 +1,49 @@
 <?php
 /**
- * Receives the enquiry / contact forms (the original Elementor form markup and
- * script are kept; this answers their AJAX request) and emails them.
+ * The enquiry and contact forms: markup, and the AJAX handler that emails them.
  * Every submission is also saved under Tools → Furniq enquiries.
  *
  * @package Furniq_Fusion
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Print a form.
+ *
+ * @param string $name    Form name: contact|enquiry (used for ids and analytics).
+ * @param array  $keys    Fields to show: name, email, phone, product, message.
+ */
+function furniq_form( $name, $keys ) {
+	$defs = array(
+		'name'    => array( 'name', __( 'Name', 'furniq-fusion' ), 'text', 'name' ),
+		'email'   => array( 'email', __( 'Email', 'furniq-fusion' ), 'email', 'email' ),
+		'phone'   => array( 'field_4f58c1e', __( 'Phone', 'furniq-fusion' ), 'tel', 'tel' ),
+		'product' => array( 'field_a0eac2e', __( 'Product Name', 'furniq-fusion' ), 'text', 'off' ),
+		'message' => array( 'message', __( 'Message', 'furniq-fusion' ), 'textarea', 'off' ),
+	);
+	echo '<form class="form" method="post" action="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" data-furniq-form="' . esc_attr( $name ) . '">';
+	echo '<input type="hidden" name="action" value="furniq_form">';
+	echo '<p class="form-trap" aria-hidden="true"><label>' . esc_html__( 'Leave this empty', 'furniq-fusion' ) . ' <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>';
+	foreach ( $keys as $key ) {
+		list( $field, $label, $type, $auto ) = $defs[ $key ];
+		$id       = 'f-' . $name . '-' . $key;
+		$required = 'email' === $key;
+		echo '<p class="field field-' . esc_attr( $key ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $label );
+		if ( ! $required ) {
+			echo ' <span class="optional">' . esc_html__( '(optional)', 'furniq-fusion' ) . '</span>';
+		}
+		echo '</label>';
+		if ( 'textarea' === $type ) {
+			echo '<textarea id="' . esc_attr( $id ) . '" name="form_fields[' . esc_attr( $field ) . ']" rows="5"></textarea>';
+		} else {
+			echo '<input id="' . esc_attr( $id ) . '" type="' . esc_attr( $type ) . '" name="form_fields[' . esc_attr( $field ) . ']" autocomplete="' . esc_attr( $auto ) . '"' . ( $required ? ' required' : '' ) . '>';
+		}
+		echo '</p>';
+	}
+	echo '<p class="form-end"><button class="btn" type="submit">' . esc_html__( 'Send', 'furniq-fusion' ) . '</button></p>';
+	echo '<p class="form-status" role="status" aria-live="polite"></p></form>';
+}
 
 /**
  * Handle a form submission.
@@ -22,6 +58,10 @@ function furniq_handle_form() {
 		'field_4f58c1e'   => __( 'Phone', 'furniq-fusion' ),
 		'field_a0eac2e'   => __( 'Product Name', 'furniq-fusion' ),
 	);
+	// The hidden field is only ever filled in by bots: pretend it worked.
+	if ( ! empty( $_POST['website'] ) ) {
+		wp_send_json_success( array( 'message' => '' ) );
+	}
 	$fields = array();
 	foreach ( $raw as $key => $value ) {
 		$key = sanitize_key( $key );
@@ -53,7 +93,7 @@ function furniq_handle_form() {
 	}
 	set_transient( $key, $hits + 1, 10 * MINUTE_IN_SECONDS );
 
-	$referrer = isset( $_POST['referrer'] ) ? esc_url_raw( wp_unslash( $_POST['referrer'] ) ) : '';
+	$referrer = esc_url_raw( (string) wp_get_referer() );
 	// phpcs:enable
 
 	$name  = isset( $fields['name'] ) ? $fields['name'] : '';
@@ -110,13 +150,13 @@ function furniq_handle_form() {
 
 	wp_send_json_success(
 		array(
-			'message' => __( 'Your submission was successful.', 'furniq-fusion' ),
+			'message' => __( 'Thank you. We have received your message.', 'furniq-fusion' ),
 			'data'    => array(),
 		)
 	);
 }
-add_action( 'wp_ajax_elementor_pro_forms_send_form', 'furniq_handle_form' );
-add_action( 'wp_ajax_nopriv_elementor_pro_forms_send_form', 'furniq_handle_form' );
+add_action( 'wp_ajax_furniq_form', 'furniq_handle_form' );
+add_action( 'wp_ajax_nopriv_furniq_form', 'furniq_handle_form' );
 
 /**
  * Saved enquiries (Tools → Furniq enquiries), in case email delivery fails.

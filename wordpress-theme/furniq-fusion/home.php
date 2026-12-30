@@ -8,5 +8,5 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-furniq_part( 'main-blog' );
+get_template_part( 'parts/blog' );
 get_footer();

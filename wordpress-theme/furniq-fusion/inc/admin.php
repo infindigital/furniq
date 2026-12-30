@@ -30,7 +30,7 @@ add_action(
 		$csv    = FURNIQ_URI . '/demo/furniq-products.csv';
 		$dismiss = wp_nonce_url( add_query_arg( 'furniq_dismiss_import', 1 ), 'furniq_dismiss' );
 		echo '<div class="notice notice-info"><p><strong>Furniq Fusion:</strong> ' .
-			esc_html__( 'Start with the original 147 products: download the product file, then upload it in Products → Import (tick “Update existing products” off).', 'furniq-fusion' ) .
+			esc_html__( 'Start with the original 147 products: download the product file, then upload it in Products → Import (leave “Update existing products” unticked).', 'furniq-fusion' ) .
 			' <a class="button" href="' . esc_url( $csv ) . '" download>' . esc_html__( 'Download products file', 'furniq-fusion' ) . '</a> ' .
 			'<a class="button button-primary" href="' . esc_url( $import ) . '">' . esc_html__( 'Open the product importer', 'furniq-fusion' ) . '</a> ' .
 			'<a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'furniq-fusion' ) . '</a></p></div>';

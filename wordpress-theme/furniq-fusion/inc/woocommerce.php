@@ -1,7 +1,6 @@
 <?php
 /**
- * WooCommerce: product grids, shop loop and single product details in the
- * original markup.
+ * WooCommerce: product grids, shop loop, category links and product details.
  *
  * @package Furniq_Fusion
  */
@@ -71,7 +70,7 @@ function furniq_home_products() {
 	}
 	wc_set_loop_prop( 'columns', 4 );
 	wc_set_loop_prop( 'name', 'furniq_home' );
-	echo '<ul class="products elementor-grid columns-4">' . "\n";
+	echo '<ul class="products">';
 	while ( $q->have_posts() ) {
 		$q->the_post();
 		wc_get_template_part( 'content', 'product' );
@@ -82,31 +81,52 @@ function furniq_home_products() {
 }
 
 /**
- * Shop / category / tag product loop (same markup as the original archive widget).
+ * Category links above the shop grid.
  */
-function furniq_archive_products() {
-	if ( ! function_exists( 'woocommerce_product_loop' ) ) {
+function furniq_category_links() {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => true,
+			'parent'     => 0,
+			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+			'orderby'    => 'count',
+			'order'      => 'DESC',
+		)
+	);
+	if ( is_wp_error( $terms ) || ! $terms ) {
 		return;
 	}
-	echo '<div class="woocommerce columns-4 ">';
-	woocommerce_output_all_notices();
-	if ( woocommerce_product_loop() ) {
-		woocommerce_result_count();
-		woocommerce_catalog_ordering();
-		echo '<ul class="products elementor-grid columns-4">' . "\n";
-		if ( wc_get_loop_prop( 'total' ) ) {
-			while ( have_posts() ) {
-				the_post();
-				do_action( 'woocommerce_shop_loop' );
-				wc_get_template_part( 'content', 'product' );
-			}
-		}
-		echo '</ul>' . "\n";
-		woocommerce_pagination();
-	} else {
-		do_action( 'woocommerce_no_products_found' );
+	$current = is_product_taxonomy() ? get_queried_object() : null;
+	$active  = $current ? array_merge( array( $current->term_id ), get_ancestors( $current->term_id, $current->taxonomy ) ) : array();
+	echo '<nav class="cats" aria-label="' . esc_attr__( 'Product categories', 'furniq-fusion' ) . '"><ul>';
+	echo '<li><a href="' . esc_url( furniq_shop_url() ) . '"' . ( ! $current && ! is_search() ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All', 'furniq-fusion' ) . '</a></li>';
+	foreach ( $terms as $term ) {
+		echo '<li><a href="' . esc_url( get_term_link( $term ) ) . '"' . ( in_array( $term->term_id, $active, true ) ? ' aria-current="page"' : '' ) . '>' . esc_html( $term->name ) . '</a></li>';
 	}
-	echo '</div>';
+	echo '</ul></nav>';
+}
+
+/**
+ * Shop / category / tag product loop.
+ */
+function furniq_archive_products() {
+	woocommerce_output_all_notices();
+	if ( ! woocommerce_product_loop() ) {
+		do_action( 'woocommerce_no_products_found' );
+		return;
+	}
+	echo '<div class="shop-bar">';
+	woocommerce_result_count();
+	woocommerce_catalog_ordering();
+	echo '</div><ul class="products">';
+	while ( have_posts() ) {
+		the_post();
+		do_action( 'woocommerce_shop_loop' );
+		wc_get_template_part( 'content', 'product' );
+	}
+	echo '</ul>';
+	woocommerce_pagination();
 }
 
 /**
@@ -122,17 +142,7 @@ function furniq_archive_title() {
 		/* translators: %s: search terms */
 		return sprintf( __( 'Search results: “%s”', 'furniq-fusion' ), get_search_query() );
 	}
-	$title = furniq_mod( 'archive_title' );
-	return $title ? $title : __( 'Shop', 'furniq-fusion' );
-}
-
-/**
- * Classes of the single product wrapper (post classes of the product).
- *
- * @return string
- */
-function furniq_product_wrapper_class() {
-	return 'elementor elementor-502 elementor-location-single ' . implode( ' ', wc_get_product_class( '', get_the_ID() ) ) . ' product';
+	return furniq_mod( 'archive_title' );
 }
 
 /**
@@ -148,7 +158,7 @@ function furniq_product_short_description() {
 }
 
 /**
- * Categories and tags in the original "detail-label / detail-content" layout.
+ * Categories and tags as label and value.
  */
 function furniq_product_meta() {
 	global $product;
@@ -173,26 +183,22 @@ function furniq_product_meta() {
 }
 
 /**
- * Put the product name into the enquiry popup's "Product Name" field.
+ * Keep the bag count in the header up to date after "Add to cart".
  */
-add_action(
-	'wp_footer',
-	function () {
-		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
-			return;
-		}
-		?>
-		<script>
-		document.addEventListener('click', function (e) {
-			var a = e.target.closest ? e.target.closest('a[href*="elementor-action"]') : null;
-			if (!a) { return; }
-			setTimeout(function () {
-				var f = document.querySelector('[name="form_fields[field_a0eac2e]"]');
-				if (f && !f.value) { f.value = <?php echo wp_json_encode( html_entity_decode( get_the_title(), ENT_QUOTES ) ); ?>; }
-			}, 400);
-		});
-		</script>
-		<?php
-	},
-	30
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	function ( $fragments ) {
+		$fragments['.bag-count'] = furniq_bag_count();
+		return $fragments;
+	}
 );
+
+/**
+ * Number of items in the cart (empty when there are none).
+ *
+ * @return string
+ */
+function furniq_bag_count() {
+	$n = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+	return '<span class="bag-count"' . ( $n ? '' : ' hidden' ) . '>' . (int) $n . '</span>';
+}

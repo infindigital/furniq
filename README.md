@@ -19,6 +19,7 @@ Then open http://localhost:8000/
 
 ## WordPress theme
 
-`wordpress-theme/furniq-fusion.zip` is the same site as an editable WordPress theme
+`wordpress-theme/furniq-fusion.zip` is the redesigned site as an editable WordPress theme
 (products via WooCommerce, blog via Posts, all texts and images in Appearance → Customize).
+The static copy above is the site before the redesign.
 See [wordpress-theme/README.md](wordpress-theme/README.md) for install and usage.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Blog posts in the ElementsKit "image card" layout of the original Blog page.
+ * Blog post cards and lists.
  *
  * @package Furniq_Fusion
  */
@@ -23,69 +23,50 @@ add_action(
  * One post card.
  */
 function furniq_post_card() {
-	$link = get_permalink();
 	?>
-	<div class="ekit-col-4">
-		<div class="elementskit-post-image-card">
-			<?php if ( has_post_thumbnail() ) : ?>
-				<div class="elementskit-entry-header">
-					<a href="<?php echo esc_url( $link ); ?>" class="elementskit-entry-thumb">
-						<?php the_post_thumbnail( 'medium_large', array( 'alt' => the_title_attribute( array( 'echo' => false ) ) ) ); ?>
-					</a>
-				</div>
-			<?php endif; ?>
-			<div class="elementskit-post-body ">
-				<div class="post-meta-list">
-					<span class="meta-date">
-						<i aria-hidden="true" class="icon icon-calendar3"></i>
-						<span class="meta-date-text"><?php echo esc_html( get_the_date() ); ?></span>
-					</span>
-				</div>
-				<h2 class="entry-title"><a href="<?php echo esc_url( $link ); ?>"><?php the_title(); ?></a></h2>
-				<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
-				<div class="btn-wraper">
-					<a href="<?php echo esc_url( $link ); ?>" class="elementskit-btn whitespace--normal"><?php esc_html_e( 'Read More', 'furniq-fusion' ); ?></a>
-				</div>
-			</div>
-		</div>
-	</div>
+	<li class="post-card">
+		<?php if ( has_post_thumbnail() ) : ?>
+			<a class="post-card-photo" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true"><?php the_post_thumbnail( 'medium_large', array( 'alt' => '' ) ); ?></a>
+		<?php endif; ?>
+		<p class="post-date"><?php echo esc_html( get_the_date() ); ?></p>
+		<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
+	</li>
 	<?php
 }
 
 /**
- * Posts loop used inside the Blog page design (main query on the posts page,
- * latest posts when the design is shown anywhere else).
+ * A grid of posts with page numbers: the main query, or the newest posts when the
+ * Blog design is shown on a normal page.
  */
-function furniq_blog_posts() {
+function furniq_posts_grid() {
 	global $wp_query;
-	$q = is_home() ? $wp_query : new WP_Query(
+	$main = ! is_page();
+	$q    = $main ? $wp_query : new WP_Query(
 		array(
 			'posts_per_page'      => max( 1, (int) get_theme_mod( 'furniq_blog_posts_per_page', 9 ) ),
 			'ignore_sticky_posts' => true,
 		)
 	);
 	if ( ! $q->have_posts() ) {
-		echo '<div class="ekit-col-12"><p class="furniq-no-posts">' . esc_html__( 'No posts yet. Add one in Posts → Add New.', 'furniq-fusion' ) . '</p></div>';
+		echo '<p class="empty">' . esc_html( is_search() ? __( 'Nothing matched your search. Try another word.', 'furniq-fusion' ) : __( 'No posts yet. Please check back soon.', 'furniq-fusion' ) ) . '</p>';
 		return;
 	}
+	echo '<ul class="posts">';
 	while ( $q->have_posts() ) {
 		$q->the_post();
 		furniq_post_card();
 	}
-	if ( $q->max_num_pages > 1 ) {
-		echo '<div class="ekit-col-12 furniq-pagination">';
-		if ( is_home() ) {
-			the_posts_pagination(
-				array(
-					'mid_size'  => 1,
-					'prev_text' => '&larr;',
-					'next_text' => '&rarr;',
-				)
-			);
-		}
-		echo '</div>';
-	}
-	if ( ! is_home() ) {
+	echo '</ul>';
+	if ( $main ) {
+		the_posts_pagination(
+			array(
+				'mid_size'  => 1,
+				'prev_text' => __( 'Previous', 'furniq-fusion' ),
+				'next_text' => __( 'Next', 'furniq-fusion' ),
+			)
+		);
+	} else {
 		wp_reset_postdata();
 	}
 }
